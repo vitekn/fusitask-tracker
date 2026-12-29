@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Git pre-commit hook: apply the changed tracker cards, check the tracker, and stage its data."""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fusitask" / "src"))
+from fusitask.hooks import run_hook  # noqa: E402
+
+raise SystemExit(run_hook("pre-commit", sys.argv[1:]))

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusitask"
+dynamic = ["version"]
+description = "Python tools for the Fusitask Markdown file format"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools]
+package-dir = {"" = "fusitask/src"}
+packages = [
+    "fusitask",
+    "fusitask.code_migration",
+    "fusitask.model",
+    "fusitask.model.base",
+    "fusitask.model.documents",
+    "fusitask.model.entities",
+    "fusitask.model.links",
+    "fusitask.model.sections",
+    "fusitask.sync",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "fusitask.__version__"}
+
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "$MYPY_CONFIG_FILE_DIR/fusitask/src"
+packages = ["fusitask"]
+# Without these two, code in unannotated functions and behind a bare dict or Sequence goes unchecked.
+check_untyped_defs = true
+disallow_any_generics = true
